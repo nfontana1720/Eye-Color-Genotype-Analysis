@@ -1,0 +1,58 @@
+def write_geno_file(wants_info, likely_genotype):
+	if wants_info == "yes":
+		geno_file = open("genotype.txt", "w")
+		geno_file.write("---- Genotype Information ----/n")
+        if likely_genotype == "Blue Homozygous":
+            geno_file.write("- Both of your eye color alleles code for blue/n")
+			geno_file.write("- You have a 100% chance of passing on a blue eye color allele to your offspring/n")
+			geno_file.write("- Fun fact: Your genotype is a result of a genetic mutation!/n")
+		elif likely_genotype == "Brown Heterozygous":
+			geno_file.write("- One of your eye color alleles codes for brown, while the other codes for a recessive eye color/n")
+			geno_file.write("- You have a 50% chance of passing on a brown eye color allele to your offspring./n")
+			geno_file.write("- Fun fact: If your offspring inherits the brown allele from you, they will have brown eyes./n")
+		elif l
+        return geno_file 
+
+def get_info():
+	user_info = input("Enter your eye color (brown, blue, green): ").lower().strip()
+	maternal_info = input("Enter your mother's eye color (brown, blue, green): ").lower().strip()
+	paternal_info = input("Enter your father's eye color (brown, blue, green): ").lower().strip()
+	return user_info, maternal_info, paternal_info
+
+def check_info(user_info, maternal_info, paternal_info):
+	user_valid = False
+	maternal_valid = False
+	paternal_valid = False
+	valid = False
+	while not valid:
+		if user_info == "brown" or user_info == "blue" or user_info == "green":
+			user_valid = True
+		elif maternal_info == "brown" or maternal_info == "blue" or maternal_info == "green":
+			maternal_valid = True
+		elif paternal_info == "brown" or paternal_info == "blue" or paternal_info == "green":
+			paternal_valid = True
+	    if user_valid and maternal_valid and paternal_valid:
+			valid = True
+		else:
+            print("Invalid input, must be brown, blue, or green...")
+            user_info, maternal_info, paternal_info = get_info()
+		
+    return valid
+
+def get_more_info():
+	wants_info = input("Do you want to enter more information? (yes/no): ").lower().strip()
+	more_info_valid = check_more_info(wants_info)
+	valid = False
+	while not valid:
+		if wants_info == "yes":
+            geno_file = write_geno_file(likely_genotype)
+            valid = True
+        elif wants_info == "no":
+            print_farewell()
+            valid = True
+        elif more_info_valid == False:
+            print("Invalid input, must be yes or no...")
+            wants_info = input("Do you want to enter more information? (yes/no): ").lower().strip()
+            more_info_valid = check_more_info(wants_info)
+		
+    return  
