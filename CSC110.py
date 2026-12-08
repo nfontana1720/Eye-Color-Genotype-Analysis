@@ -14,66 +14,60 @@ def find_genotype(user_info, maternal_info, paternal_info):
 
     return likely_genotype
 
-
 # Function that prints users genotype
 # Parameters = likely_genotype (str)
 # Returns = none
 def print_results(likely_genotype):
-    infile = open("genotype_info.txt", "r")
+    print("Your likely genotype is:", likely_genotype)
 
-    for line in infile:
-        if likely_genotype in line:
-            print(line)
-    infile.close()
-
-	return 
-
+    return
  
 # Function that prints files
 # Parameters = likely_genotype (str)
 # Return = none
 def print_file_info(likely_genotype):
-        
+    try:
         infile = open("genotype_info.txt", "r")
+    except FileNotFoundError:
+        print("Genotype information file was not found.")
+        return
 
+    for line in infile:
+        if likely_genotype in line:
+            print(line.strip())
+    infile.close()
+    return
 
+# Function that asks user if they want more information on the likely genotype
+# Parameters = likely_genotype (str)
+# Return = wants_info (boolean)
+def get_more_info():
+    i = 0
 
-        for line in infile:
-            if likely_genotype in line:
-                print(line)
-        infile.close()
-	return
-
-
-# Function that checks if the user’s input is valid
-# Parameters = wants_info
-# Return = more_info_valid (boolean)
-def check_more_info(wants_info):
-    i = 0 
-    
     while i != 1:
+        wants_info = input("Do you want to enter more information? (yes/no): ").lower().strip()
+
         if wants_info == "yes":
-            more_info_valid = True
+            wants_info = True
             i += 1
         elif wants_info == "no":
-            more_info_valid = False
+            wants_info = False
             i += 1
         else:
             print("Invalid input. Please enter yes or no.")
 
-    return more_info_valid
+    return wants_info
 
 # Function that prints farewell
 # Parameters = none    
 # Return = none
 def print_farewell( ):
-	print("Thank you for using the Eye Color Genotype Analysis!")
-	print("Goodbye!")
-	return 
+    print("Thank you for using the Eye Color Genotype Analysis!")
+    print("Goodbye!")
+    return
 
 # Function for main
 # Parameters: none
 # Return: none
 def main():
-
-	return
+    return
