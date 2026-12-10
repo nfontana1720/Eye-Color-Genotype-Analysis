@@ -1,0 +1,69 @@
+# Julia Dussault and Natalia Fontana
+# Term Project - Eye Color Genotypes
+# Due: 12/14/26
+
+# Function that writes file on users genotype
+# Parameters = wants_info, likely_genotype
+# Return = none 
+def write_geno_file(wants_info, likely_genotype):
+	if wants_info:
+		geno_file = open("genotype.txt", "w")
+		geno_file.write("---- Genotype Information ----\n")
+		if likely_genotype == "Blue Homozygous":
+			geno_file.write("- Both of your eye color alleles code for blue/n")
+			geno_file.write("- You have a 100% chance of passing on a blue eye color allele to your offspring/n")
+			geno_file.write("- Fun fact: Your genotype is a result of a genetic mutation!/n")
+		elif likely_genotype == "Brown Heterozygous":
+			geno_file.write("- One of your eye color alleles codes for brown, while the other codes for a recessive eye color./n")
+			geno_file.write("- You have a 50% chance of passing on a brown eye color allele to your offspring./n")
+			geno_file.write("- Fun fact: If your offspring inherits the brown allele from you, they will have brown eyes./n")
+		elif likely_genotype == "Green Heterozygous":
+			geno_file.write("- One of your eye color alleles codes for green, while the other codes for a blue eyes./n")
+			geno_file.write("- Green eyes only occur under unique genetic conditions, and it involves partial pigmentation./n")
+			geno_file.write("- Fun fact: Even though the green eye color allele is dominant over the blue eye color allele, it is the most rare eye color./n")
+		elif likely_genotype == "Brown Homozygous":
+			geno_file.write("- Both of your eye color alleles code for brown./n")
+			geno_file.write("- You have a 100% chance of passing on a brown eye color allele to your offspring./n")
+			geno_file.write("- Fun fact: Brown eyes are the most common eye color in humans./n")
+		elif likely_genotype == "Green Homozygous":
+			geno_file.write("- Both of your eye color alleles code for green./n")
+			geno_file.write("- You have a 100% chance of passing on a green eye color allele to your offspring./n")
+			geno_file.write("- Fun fact: Green eyes are the rarest eye color in humans./n")
+		elif likely_genotype == "Homozygous":
+			geno_file.write("--- This program is unable to definitively determine your genotype ---/n")
+			geno_file.write("- This is because your parents have the same eye color, which means you could be either homozygous or heterozygous, depending if they carry recessive alleles./n")
+		
+	return geno_file 
+
+# Function to take in users personal and familiar eye color informations
+# Parameters = none
+# Return lists of user information
+def get_info():
+	user_info = input("Enter your eye color (brown, blue, green): ").lower().strip()
+	maternal_info = input("Enter your mother's eye color (brown, blue, green): ").lower().strip()
+	paternal_info = input("Enter your father's eye color (brown, blue, green): ").lower().strip()
+	return user_info, maternal_info, paternal_info
+
+# Function that checks that user’s info is valid
+# Parameters = user_info, maternal_info, paternal_info
+# Return = valid (boolean)
+def check_info(user_info, maternal_info, paternal_info):
+	user_valid = False
+	maternal_valid = False
+	paternal_valid = False
+	valid = False
+	while not valid:
+		if user_info == "brown" or user_info == "blue" or user_info == "green":
+			user_valid = True
+		elif maternal_info == "brown" or maternal_info == "blue" or maternal_info == "green":
+			maternal_valid = True
+		elif paternal_info == "brown" or paternal_info == "blue" or paternal_info == "green":
+			paternal_valid = True
+
+		if user_valid and maternal_valid and paternal_valid:
+			valid = True
+		else:
+			print("Invalid input, must be brown, blue, or green...")
+			user_info, maternal_info, paternal_info = get_info()
+			
+		return valid
